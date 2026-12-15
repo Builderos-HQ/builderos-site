@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>発酵×ローフード教室 Shino｜福岡・博多区美野島（ご提案用サンプル）</title>
+<meta name="description" content="福岡市博多区美野島の発酵×ローフード教室Shino。和の発酵調味料を使ったごはんと、白砂糖・乳製品を使わないロースイーツの少人数レッスン。ローフードマイスター資格講座もあります。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --base:#FBF7F0; --base-soft:#F4EBDD; --paper:#FFFDF8;
+  --ink:#3A3230; --ink-soft:#6E6259;
+  --terra:#C96F4A; --terra-deep:#A95532; --terra-wash:#F6E3D6;
+  --leaf:#7A8B5A; --leaf-deep:#5C6E40; --leaf-wash:#E7EBD9;
+  --line:#E3D7C6; --line-green:#06C755;
+  --shadow:0 18px 40px rgba(90,58,34,.12);
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --latin:"Cormorant Garamond","Shippori Mincho B1",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --base:#221B17; --base-soft:#2C231D; --paper:#2E2520;
+    --ink:#F3E9DB; --ink-soft:#C4B2A0;
+    --terra:#DE8B62; --terra-deep:#EBA37C; --terra-wash:#453025;
+    --leaf:#A3B57E; --leaf-deep:#BCCB9C; --leaf-wash:#333B27;
+    --line:#4A3B31; --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.notice{background:var(--ink);color:var(--base);font-size:12px;text-align:center;padding:8px 12px;letter-spacing:.03em;line-height:1.6}
+
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--base) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-inner{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-family:var(--latin);font-size:.62rem;letter-spacing:.34em;color:var(--terra);font-weight:600;line-height:1.2}
+nav.main{display:flex;align-items:center;gap:4px}
+nav.main a{text-decoration:none;font-size:.86rem;font-weight:500;color:var(--ink-soft);padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--ink);background:var(--base-soft)}
+nav.main a.cta{background:var(--terra);color:#FFF8F0;font-weight:700;padding:10px 20px;margin-left:8px}
+nav.main a.cta:hover{background:var(--terra-deep);color:#FFF8F0}
+@media (max-width:720px){nav.main a:not(.cta){display:none}}
+
+.hero{padding:44px 0 64px;position:relative;overflow:hidden}
+.hero-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;letter-spacing:.14em;color:var(--ink-soft);font-weight:500}
+.hero-meta .latin{font-family:var(--latin);letter-spacing:.3em;font-size:.78rem}
+.hero h1{font-family:var(--serif);font-weight:800;text-align:center;font-size:clamp(3rem,11.5vw,7.4rem);line-height:1.12;letter-spacing:.04em;margin:18px 0 4px}
+.hero h1 .accent{color:var(--terra)}
+@media (max-width:560px){
+  .hero h1{font-size:12vw;letter-spacing:.02em;white-space:nowrap}
+  .hero-meta{justify-content:center;text-align:center;row-gap:2px}
+}
+.hero-sub{text-align:center;font-family:var(--latin);font-style:italic;font-size:clamp(1.05rem,2.6vw,1.45rem);letter-spacing:.22em;color:var(--leaf-deep);margin:0 0 8px}
+.hero-fig{max-width:880px;margin:18px auto 0;position:relative}
+.hero-fig .photo{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:3/2;position:relative}
+.hero-fig .photo img{width:100%;height:100%;object-fit:cover}
+.hero-fig figcaption{position:absolute;right:12px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.38);padding:2px 10px;border-radius:10px}
+.motif{position:absolute;pointer-events:none;z-index:2}
+.motif.carrot{width:54px;right:-1%;top:-6%;transform:rotate(14deg)}
+.motif.leaf{width:40px;left:-2%;top:40%;transform:rotate(-18deg)}
+@media (max-width:720px){.motif{display:none}}
+.hero-catch{font-family:var(--serif);font-weight:700;text-align:center;font-size:clamp(1.55rem,4.6vw,2.4rem);line-height:1.5;letter-spacing:.03em;margin:30px 0 10px}
+.hero-lead{text-align:center;color:var(--ink-soft);max-width:620px;margin:0 auto;font-size:.98rem}
+.hero-actions{display:flex;justify-content:center;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 30px;border-radius:999px;font-weight:700;font-size:.98rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.primary{background:var(--terra);color:#FFF8F0;box-shadow:0 10px 24px rgba(201,111,74,.32)}
+.btn.primary:hover{background:var(--terra-deep)}
+.btn.ghost{color:var(--ink);border-color:var(--line);background:transparent}
+.btn.ghost:hover{border-color:var(--terra);color:var(--terra-deep)}
+.btn.line{background:var(--line-green);color:#fff;box-shadow:0 10px 24px rgba(6,199,85,.25)}
+.hero-notes{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hero-notes span{font-size:.8rem;font-weight:500;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--paper)}
+
+section.block{padding:76px 0}
+section.block.tint{background:var(--base-soft)}
+.sec-head{max-width:680px;margin-bottom:40px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-label{font-family:var(--latin);font-style:italic;letter-spacing:.26em;font-size:.85rem;color:var(--terra);margin:0 0 6px}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.3rem);line-height:1.45;margin:0 0 12px}
+.sec-head p{color:var(--ink-soft);margin:0;font-size:.97rem}
+
+.foryou{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:820px){.foryou{grid-template-columns:1fr}}
+.fy{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px 28px}
+.fy .num{font-family:var(--latin);font-style:italic;font-size:1.9rem;color:var(--terra);line-height:1;margin:0 0 10px}
+.fy h3{font-family:var(--serif);font-size:1.18rem;margin:0 0 8px;font-weight:700;line-height:1.6}
+.fy p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:960px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:6px;position:relative}
+.plan.featured{border:2px solid var(--terra)}
+.plan .badge{position:absolute;top:-13px;left:22px;background:var(--terra);color:#FFF8F0;font-size:.74rem;font-weight:700;letter-spacing:.1em;padding:4px 12px;border-radius:999px}
+.plan .cat{font-size:.74rem;letter-spacing:.18em;color:var(--leaf-deep);font-weight:700}
+.plan h3{font-family:var(--serif);font-size:1.18rem;margin:0;font-weight:700;line-height:1.6}
+.plan p{margin:6px 0 0;font-size:.88rem;color:var(--ink-soft);flex:1}
+.plan .price{font-family:var(--serif);font-size:1.9rem;font-weight:800;color:var(--terra-deep);margin:10px 0 0;line-height:1.3}
+.plan .price small{font-size:.85rem;font-weight:500;color:var(--ink-soft);font-family:var(--sans)}
+.plan .ask{font-size:.86rem;font-weight:700;color:var(--terra-deep);margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.plans-note{color:var(--ink-soft);font-size:.9rem;margin-top:24px}
+
+.lesson-info{display:grid;grid-template-columns:1fr 1.4fr;gap:24px}
+@media (max-width:820px){.lesson-info{grid-template-columns:1fr}}
+.info-box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px}
+.info-box h3{font-family:var(--serif);font-size:1.2rem;margin:0 0 16px;font-weight:700}
+.info-box dl{margin:0;display:grid;gap:10px;font-size:.93rem}
+.info-box dl div{display:grid;grid-template-columns:84px 1fr;gap:10px}
+.info-box dt{color:var(--ink-soft)}
+.info-box dd{margin:0;font-weight:500}
+.sch{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.sch li{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:baseline}
+.sch .d{font-family:var(--serif);font-weight:700;color:var(--terra-deep);white-space:nowrap;border-bottom:2px solid var(--terra-wash);padding-bottom:2px;line-height:1.4}
+.sch .d small{display:block;font-family:var(--sans);font-weight:500;font-size:.76rem;color:var(--ink-soft)}
+.sch h4{margin:0;font-family:var(--serif);font-size:1rem;font-weight:700;line-height:1.6}
+.sch p{margin:2px 0 0;font-size:.86rem;color:var(--ink-soft)}
+.sch .seat{display:inline-block;font-size:.74rem;color:var(--leaf-deep);background:var(--leaf-wash);border-radius:999px;padding:0 10px;margin-left:6px;font-family:var(--sans);font-weight:700;vertical-align:middle}
+.box-note{font-size:.82rem;color:var(--ink-soft);margin:18px 0 0}
+
+.teacher{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:820px){.teacher{grid-template-columns:minmax(0,1fr);gap:28px}}
+.teacher>*{min-width:0}
+.teacher-text p{margin:0 0 16px}
+.teacher-text .motto{font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.7;border-left:3px solid var(--terra);padding-left:18px;margin:22px 0}
+.teacher-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:34px 32px;box-shadow:var(--shadow)}
+.mono{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--terra-wash),var(--leaf-wash));display:flex;align-items:center;justify-content:center;font-family:var(--latin);font-style:italic;font-weight:600;font-size:1.6rem;color:var(--terra-deep);margin-bottom:16px;letter-spacing:.04em}
+.teacher-card .role{font-size:.82rem;letter-spacing:.16em;color:var(--leaf-deep);font-weight:700;margin:0 0 4px}
+.teacher-card h3{font-family:var(--serif);font-size:1.7rem;margin:0 0 4px;font-weight:700}
+.teacher-card .reading{font-size:.85rem;color:var(--ink-soft);margin:0 0 18px}
+.teacher-card dl{margin:0;display:grid;gap:12px}
+.teacher-card dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;font-size:.92rem}
+.teacher-card dt{color:var(--ink-soft);font-weight:500}
+.teacher-card dd{margin:0}
+.award{display:inline-block;background:var(--terra-wash);color:var(--terra-deep);font-weight:700;font-size:.82rem;border-radius:999px;padding:2px 12px}
+
+.flow{list-style:none;margin:0 auto;padding:0;max-width:640px}
+.flow li{display:grid;grid-template-columns:52px 28px 1fr;gap:0 8px;position:relative;padding-bottom:30px}
+.flow li:last-child{padding-bottom:0}
+.flow .n{font-family:var(--latin);font-style:italic;font-weight:600;font-size:1.5rem;color:var(--terra-deep);text-align:right;padding-right:6px;line-height:1.5}
+.flow .dot{position:relative;display:flex;justify-content:center}
+.flow .dot::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--leaf);margin-top:10px;z-index:1}
+.flow .dot::after{content:"";position:absolute;top:28px;bottom:-12px;width:2px;background:var(--line)}
+.flow li:last-child .dot::after{display:none}
+.flow h3{font-family:var(--serif);font-size:1.12rem;margin:0 0 2px;font-weight:700}
+.flow p{margin:0;color:var(--ink-soft);font-size:.92rem}
+.reserve-actions{text-align:center;margin-top:40px}
+.access{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:20px}
+
+footer.site{border-top:1px solid var(--line);padding:40px 0 48px}
+.foot-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:baseline}
+.foot-brand{font-family:var(--serif);font-weight:700;font-size:1.1rem}
+.foot-brand small{display:block;font-family:var(--sans);font-weight:400;font-size:.82rem;color:var(--ink-soft);margin-top:4px;letter-spacing:.04em}
+footer.site p.copy{color:var(--ink-soft);font-size:.84rem;margin:0}
+</style>
+<style>
+.btn.insta{background:linear-gradient(90deg,#C96F4A,#B4577A);color:#FFF8F0;box-shadow:0 10px 24px rgba(180,87,122,.25)}
+.btn.insta:hover{filter:brightness(.95)}
+.hero-art{display:flex;justify-content:center;gap:28px;margin:6px 0 0}
+.hero-art svg{width:56px;height:56px}
+</style>
+</head>
+<body>
+
+<div class="notice">このページは BuilderOS がご提案用に作成したサンプルです。発酵×ローフード教室 Shino様の公式サイトではありません。</div>
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="#top">発酵×ローフード教室 Shino<small>FERMENT &amp; RAW FOOD</small></a>
+    <nav class="main" aria-label="ページ内メニュー">
+      <a href="#foryou">こんな方へ</a>
+      <a href="#lessons">レッスンと料金</a>
+      <a href="#schedule">これからのレッスン</a>
+      <a href="#teacher">講師について</a>
+      <a class="cta" href="#reserve">予約する</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ヒーロー -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-meta">
+        <span>福岡市博多区 ・ 美野島</span>
+        <span class="latin">FERMENT &amp; RAW FOOD CLASS</span>
+        <span>1〜4名の少人数制</span>
+      </div>
+      <h1>発酵<span class="accent">×</span>ローフード</h1>
+      <p class="hero-sub">Shino — Ferment &amp; Raw Food Class</p>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 60 60"><path d="M18 14h24v6c6 3 8 9 8 16 0 10-9 18-20 18S10 46 10 36c0-7 2-13 8-16z" fill="#E7EBD9" stroke="#7A8B5A" stroke-width="2.4"/><rect x="16" y="8" width="28" height="7" rx="2" fill="#C96F4A"/><circle cx="24" cy="38" r="3" fill="#7A8B5A"/><circle cx="34" cy="32" r="2.2" fill="#7A8B5A"/><circle cx="35" cy="43" r="2.6" fill="#7A8B5A"/></svg>
+        <svg viewBox="0 0 60 60"><path d="M30 8C46 20 50 38 44 50c-4 6-9 8-14 8s-10-2-14-8C10 38 14 20 30 8z" fill="#7A8B5A"/><path d="M30 16v40" stroke="#FBF7F0" stroke-width="2.4"/></svg>
+        <svg viewBox="0 0 60 60"><circle cx="30" cy="34" r="20" fill="#F6E3D6" stroke="#C96F4A" stroke-width="2.4"/><circle cx="24" cy="30" r="4" fill="#C96F4A"/><circle cx="36" cy="28" r="4" fill="#C96F4A"/><circle cx="30" cy="40" r="4" fill="#C96F4A"/><path d="M30 14c2-5 6-7 10-7" stroke="#7A8B5A" stroke-width="2.4" fill="none"/></svg>
+      </div>
+      <p class="hero-catch">発酵の魔法で、毎日の食卓を<br>簡単で、ちゃんと美味しく。</p>
+      <p class="hero-lead">和の発酵調味料を使った多国籍ごはんと、<br>白砂糖や乳製品を使わないロースイーツの教室です。<br>「食べることで整う」をテーマに、<br>頑張らなくても続けられる健康習慣を提案しています。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#reserve">レッスンを予約する</a>
+        <a class="btn ghost" href="#lessons">レッスンと料金を見る →</a>
+      </div>
+      <div class="hero-notes">
+        <span>博多駅から徒歩10分ほど</span>
+        <span>入会金無料</span>
+        <span>おためし体験あり</span>
+        <span>初心者OK</span>
+        <span>平日夜・休日も開催</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- こんな方へ -->
+  <section class="block tint" id="foryou">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">FOR YOU</p>
+        <h2>こんな方に向けた教室です</h2>
+        <p>お料理がはじめての方、男性の方、お子さま連れの方も参加できます。</p>
+      </div>
+      <div class="foryou">
+        <div class="fy">
+          <p class="num">01</p>
+          <h3>忙しくても、体にいいものを食べたい方</h3>
+          <p>発酵調味料に任せれば、手間をかけなくても味が決まります。毎日の食卓で続けやすいごはんを習えます。</p>
+        </div>
+        <div class="fy">
+          <p class="num">02</p>
+          <h3>罪悪感なく、甘いものを楽しみたい方</h3>
+          <p>生クリーム、バター、白砂糖を使わないロースイーツ。オーブンを使わず、混ぜて重ねて冷やして作ります。</p>
+        </div>
+        <div class="fy">
+          <p class="num">03</p>
+          <h3>ローフードを仕事や資格にしたい方</h3>
+          <p>ローフードマイスターの2級から1級まで、集中講座で資格を取ることができます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- メニュー -->
+  <section class="block" id="lessons">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">LESSONS &amp; PRICE</p>
+        <h2>レッスンと料金</h2>
+        <p>単発のレッスンから資格取得コースまで。料金はすべて税込です。</p>
+      </div>
+      <div class="plans">
+        <article class="plan featured">
+          <span class="badge">発酵ごはん</span>
+          <span class="cat">発酵 ・ 多国籍</span>
+          <h3>発酵調味料を使ったおつまみご飯</h3>
+          <p>和の発酵調味料で作る、お酒にも合う多国籍メニュー。毎日のごはんにそのまま使えます。</p>
+          <p class="price">8,800円<small> 〜 / 1回</small></p>
+        </article>
+        <article class="plan">
+          <span class="cat">ロースイーツ</span>
+          <h3>ギルトフリー ロースイーツレッスン</h3>
+          <p>白砂糖や乳製品を使わず、焼かずに作るスイーツ。発酵ランチの賄い付きです。</p>
+          <p class="price">8,800円<small> 〜 / 1回</small></p>
+        </article>
+        <article class="plan">
+          <span class="cat">発酵</span>
+          <h3>ハトムギ糠漬けレッスン</h3>
+          <p>ハトムギを使った糠床で、おうちで続けられる糠漬けを。</p>
+          <p class="ask">料金はInstagramでお問い合わせください</p>
+        </article>
+        <article class="plan">
+          <span class="cat">発酵</span>
+          <h3>麹キムチレッスン</h3>
+          <p>麹の力で旨みを引き出す、手作りのキムチ。</p>
+          <p class="ask">料金はInstagramでお問い合わせください</p>
+        </article>
+        <article class="plan">
+          <span class="cat">資格</span>
+          <h3>ローフードマイスター2級 資格取得コース</h3>
+          <p>ローフードの基本から学び、2級の資格を取得できます。</p>
+          <p class="price">42,350円</p>
+        </article>
+        <article class="plan">
+          <span class="cat">資格</span>
+          <h3>2級から1級 集中資格取得コース</h3>
+          <p>2級、準1級、1級までをまとめて学べる集中講座です。</p>
+          <p class="price">157,300円</p>
+        </article>
+      </div>
+      <p class="plans-note">出張レッスン・プライベートレッスンもご相談ください。レッスンの振替もできます。</p>
+    </div>
+  </section>
+
+  <!-- スケジュール -->
+  <section class="block tint" id="schedule">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">SCHEDULE</p>
+        <h2>これからのレッスン</h2>
+      </div>
+      <div class="lesson-info">
+        <div class="info-box">
+          <h3>開催について</h3>
+          <dl>
+            <div><dt>時間帯</dt><dd>平日の昼 ・ 夜、休日の昼 ・ 夜</dd></div>
+            <div><dt>人数</dt><dd>1〜4名</dd></div>
+            <div><dt>場所</dt><dd>博多区美野島（詳しい場所は予約確定後にご案内）</dd></div>
+            <div><dt>入会金</dt><dd>無料</dd></div>
+            <div><dt>アクセス</dt><dd>JR博多駅から徒歩10分ほど</dd></div>
+          </dl>
+        </div>
+        <div class="info-box">
+          <h3>12月 ・ 1月のレッスン</h3>
+          <ul class="sch">
+            <li><span class="d">12/19<small>土 11:30〜</small></span><div><h4>乳製品なしで濃厚！焼かないラズベリーショコラノエルリースケーキ<span class="seat">定員4名</span></h4><p>8,800円。ミニケーキのお持ち帰りと発酵ランチの賄い付き。</p></div></li>
+            <li><span class="d">12/20<small>日 11:30〜</small></span><div><h4>飲めるおせち、食べきるおせち。発酵と旬で作る9品レッスン<span class="seat">定員4名</span></h4><p>12,000円。砂糖を使わない黒豆、塩麹の海老など9品。お重に詰めてお持ち帰り。</p></div></li>
+            <li><span class="d">12/24<small>木 11:30〜</small></span><div><h4>焼かないラズベリーショコラノエルリースケーキ<span class="seat">定員4名</span></h4><p>8,800円。クリスマス当日のレッスンです。</p></div></li>
+            <li><span class="d">12/30<small>水 11:30〜</small></span><div><h4>発酵と旬で作る9品のおせちレッスン<span class="seat">定員4名</span></h4><p>12,000円。年末最後のおせちレッスンです。</p></div></li>
+            <li><span class="d">1/13<small>水 19:00〜</small></span><div><h4>焼かないラズベリーショコラノエルリースケーキ<span class="seat">定員4名</span></h4><p>8,800円。お仕事帰りに参加できる夜のレッスンです。</p></div></li>
+          </ul>
+          <p class="box-note">最新の空き状況はInstagramのDMでお問い合わせください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 紹介 -->
+  <section class="block" id="teacher">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">TEACHER</p>
+        <h2>講師について</h2>
+      </div>
+      <div class="teacher">
+        <div class="teacher-text">
+          <p>福岡県出身。保育園の調理に10年間携わり、毎日の給食づくりを通して、食べることが体をつくる大切さを見てきました。2021年に、発酵とローフードの教室を始めています。</p>
+          <p class="motto">食べることで、整う。<br>頑張らなくても続けられる健康習慣を。</p>
+          <p>麹や発酵調味料、ローフード、コンブチャまで、幅広い資格を持っています。</p>
+        </div>
+        <aside class="teacher-card">
+          <div class="mono" aria-hidden="true">S</div>
+          <p class="role">主宰 ・ 薬膳麹士 ・ ローデザートシェフ</p>
+          <h3>古谷 梓野</h3>
+          <p class="reading">ふるたに しの</p>
+          <dl>
+            <div><dt>経歴</dt><dd>保育園の調理に10年間従事</dd></div>
+            <div><dt>資格</dt><dd>上級麹士 ・ 調理師 ・ 食育スペシャリスト ・ ローフードマイスター ・ ロースィーツパティシエ ・ ローデザートシェフ ・ コンブチャマイスター</dd></div>
+            <div><dt>教室</dt><dd>2021年開講 ・ 博多区美野島</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 予約 -->
+  <section class="block tint" id="reserve">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="sec-label">RESERVATION</p>
+        <h2>ご予約 ・ お問い合わせ</h2>
+        <p>レッスンのご予約・ご質問は、InstagramのDMからどうぞ。</p>
+      </div>
+      <ol class="flow">
+        <li><span class="n">1</span><span class="dot"></span><div><h3>InstagramでDMを送る</h3><p>下のボタンから教室のアカウントを開けます。</p></div></li>
+        <li><span class="n">2</span><span class="dot"></span><div><h3>希望のレッスンと日にちを送る</h3><p>アレルギーがある方は、このときにお知らせください。</p></div></li>
+        <li><span class="n">3</span><span class="dot"></span><div><h3>確定のご連絡</h3><p>教室の詳しい場所も、このときにご案内します。</p></div></li>
+      </ol>
+      <div class="reserve-actions"><a class="btn insta" href="#">InstagramのDMで予約する</a></div>
+      <p class="access">JR博多駅から徒歩10分ほど ／ 博多区美野島</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">発酵×ローフード教室 Shino<small>福岡市博多区美野島 ・ 発酵ごはんとロースイーツの教室</small></div>
+    <p class="copy">見本ページ（制作：BuilderOS）</p>
+  </div>
+</footer>
+
+</body>
+</html>
