@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Hiro | Japan travel AI</title>
+<meta name="description" content="Your own Japan travel AI, looked after by Hiro, a former sushi chef. Ask in English, Spanish or Chinese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+TC:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f3ec;
+    --paper-2: #efe8dc;
+    --ink: #1f1d1a;
+    --ink-soft: #5b564f;
+    --line: #d9d0c1;
+    --shu: #c0392b;      /* vermilion */
+    --shu-dark: #9c2b20;
+    --indigo: #2c3e5c;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", "Noto Sans TC", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
+
+  /* header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247,243,236,.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .logo { font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 21px; letter-spacing: .02em; }
+  .logo .seal {
+    display: inline-grid; place-items: center;
+    width: 30px; height: 30px; margin-right: 8px;
+    background: var(--shu); color: #fff; border-radius: 6px;
+    font-size: 15px; vertical-align: -6px;
+  }
+  .langs { display: flex; gap: 4px; background: var(--paper-2); padding: 4px; border-radius: 999px; }
+  .langs button {
+    border: 0; background: transparent; color: var(--ink-soft);
+    font: inherit; font-size: 14px; font-weight: 500;
+    padding: 5px 13px; border-radius: 999px; cursor: pointer;
+  }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  /* hero */
+  .hero { padding: 72px 0 56px; }
+  .eyebrow { color: var(--shu); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 14px; }
+  h1 {
+    font-family: "Noto Serif JP", "Noto Sans TC", serif; font-weight: 700;
+    font-size: clamp(30px, 5.4vw, 48px); line-height: 1.25; margin: 0 0 20px;
+  }
+  .lead { font-size: 19px; color: var(--ink-soft); max-width: 640px; margin: 0 0 32px; }
+  .btn {
+    display: inline-block; background: var(--shu); color: #fff; text-decoration: none;
+    font-weight: 600; padding: 15px 28px; border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(192,57,43,.25); transition: background .2s, transform .2s;
+  }
+  .btn:hover { background: var(--shu-dark); transform: translateY(-1px); }
+  .btn-note { display: block; margin-top: 12px; font-size: 14px; color: var(--ink-soft); }
+
+  /* sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: "Noto Serif JP", "Noto Sans TC", serif; font-weight: 700;
+    font-size: 27px; margin: 0 0 24px;
+  }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .checks li { padding-left: 34px; position: relative; }
+  .checks li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--shu);
+  }
+
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .plan h3 { margin: 0 0 4px; font-size: 20px; }
+  .price { font-family: "Noto Serif JP", serif; font-size: 30px; font-weight: 700; color: var(--shu); margin: 6px 0 12px; }
+  .price small { font-family: "Inter", sans-serif; font-size: 15px; color: var(--ink-soft); font-weight: 500; }
+  .plan p { margin: 0; color: var(--ink-soft); }
+  .nobook { margin-top: 20px; padding: 14px 18px; background: var(--paper-2); border-radius: 10px; font-size: 15px; }
+
+  .about { display: grid; grid-template-columns: 120px 1fr; gap: 26px; align-items: start; }
+  .portrait {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: var(--indigo); color: var(--paper);
+    display: grid; place-items: center;
+    font-family: "Noto Serif JP", serif; font-size: 44px; font-weight: 700;
+  }
+  .about p { margin: 0; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+  .steps li::before {
+    content: counter(s); width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ink); color: var(--paper);
+    display: grid; place-items: center; font-weight: 600;
+  }
+  .steps li span { padding-top: 9px; }
+
+  .faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; list-style: none; position: relative; padding-right: 30px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: -2px; font-size: 22px; color: var(--shu); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq p { margin: 10px 0 0; color: var(--ink-soft); }
+
+  .cta { text-align: center; padding: 64px 0 72px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--ink-soft); }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .hero { padding: 48px 0 40px; }
+    .about { grid-template-columns: 1fr; }
+    .logo { font-size: 18px; }
+    .langs button { padding: 5px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo"><span class="seal">H</span>Ask Hiro</div>
+    <nav class="langs" aria-label="Language">
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="es">ES</button>
+      <button type="button" data-set-lang="zh">中文</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow" data-t="eyebrow"></p>
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <!-- 予約リンク：Stripeの決済リンクができたら RESERVE_URL に入れる（下のscript内） -->
+    <a class="btn js-reserve" href="#reserve" data-t="cta"></a>
+    <span class="btn-note" data-t="ctaNote"></span>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 data-t="forTitle"></h2>
+      <ul class="checks" data-list="forList"></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-t="getTitle"></h2>
+      <div class="plans">
+        <div class="plan">
+          <h3 data-t="plan1Name"></h3>
+          <div class="price">US$29 <small data-t="plan1Unit"></small></div>
+          <p data-t="plan1Desc"></p>
+        </div>
+        <div class="plan">
+          <h3 data-t="plan2Name"></h3>
+          <div class="price">US$9 <small data-t="plan2Unit"></small></div>
+          <p data-t="plan2Desc"></p>
+        </div>
+      </div>
+      <p class="nobook" data-t="noBook"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-t="aboutTitle"></h2>
+      <div class="about">
+        <div class="portrait" aria-hidden="true">H</div>
+        <p data-t="aboutText"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-t="howTitle"></h2>
+      <ol class="steps" data-list="howList"></ol>
+    </div>
+  </section>
+
+  <section id="reserve">
+    <div class="wrap">
+      <h2 data-t="depTitle"></h2>
+      <p data-t="depText"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <h2 data-t="faqTitle"></h2>
+      <div data-faq></div>
+    </div>
+  </section>
+
+  <div class="wrap cta">
+    <a class="btn js-reserve" href="#reserve" data-t="cta"></a>
+    <span class="btn-note" data-t="ctaNote"></span>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2027 Ask Hiro · Fukuoka, Japan</div>
+</footer>
+
+<script>
+  // Stripeの決済リンク（予約金 US$5）ができたら、ここに貼り付ける。空のあいだは「準備中」の表示になる。
+  const RESERVE_URL = "";
+
+  const T = {
+    en: {
+      eyebrow: "Japan travel AI · English · Español · 中文",
+      h1: "Your own Japan travel AI, looked after by Hiro, a former sushi chef",
+      lead: "Ask in English, Spanish or Chinese. From planning your route to ordering sushi like a local, we've got you.",
+      cta: "Reserve your spot for US$5",
+      ctaNote: "Comes off the price when you sign up. Full refund if we don't launch.",
+      ctaSoon: "Reservations open soon",
+      forTitle: "Is this for you?",
+      forList: [
+        "It's your first trip to Japan and you're not sure where to start",
+        "You want to see more than Tokyo and Kyoto, like Fukuoka and Kyushu",
+        "You'd like to know the manners at a sushi bar or a hot spring",
+        "You want to ask questions easily, in your own language"
+      ],
+      getTitle: "What you get",
+      plan1Name: "Trip Plan", plan1Unit: "one time",
+      plan1Desc: "Tell us your dates, interests and budget. You'll get a day-by-day plan with places to eat, travel times and short notes on local manners. Hiro reviews every plan before it's sent.",
+      plan2Name: "Travel Chat", plan2Unit: "per week",
+      plan2Desc: "Ask the AI anything during your trip, any time. \u201CWhat's open near me tonight?\u201D \u201CWhat's on this menu?\u201D",
+      noBook: "We don't book hotels, transport or restaurants. You get information and a travel plan.",
+      aboutTitle: "About Hiro",
+      aboutText: "I lived abroad for more than 10 years and speak English and Spanish. I used to work as a sushi chef, and I now study the tea ceremony. I'm based in Fukuoka. I built this service with AI because I want you to enjoy Japan one step deeper than a guidebook can take you.",
+      howTitle: "How it works",
+      howList: [
+        "Reserve your spot with a US$5 deposit.",
+        "When we launch, we'll email you to pay the rest.",
+        "Send us your dates and interests, and your plan arrives."
+      ],
+      depTitle: "About the deposit",
+      depText: "Your US$5 holds your spot and comes off the price when you sign up. If we don't launch, you get the full US$5 back.",
+      faqTitle: "FAQ",
+      faq: [
+        ["Will a person or an AI answer me?", "The AI answers. Hiro checks every Trip Plan before it's sent."],
+        ["Can you make bookings for me?", "No. We only give information and travel plans."],
+        ["Who writes the non-Japanese text?", "It's translated with AI."],
+        ["Which Chinese do you use?", "Traditional Chinese."],
+        ["When does it start?", "As soon as we're ready, we'll email everyone who reserved."]
+      ]
+    },
+    es: {
+      eyebrow: "IA de viajes por Japón · English · Español · 中文",
+      h1: "Tu propia IA para viajar por Japón, supervisada por Hiro, ex chef de sushi",
+      lead: "Pregunta en español, inglés o chino. Te ayudamos desde armar tu ruta hasta pedir sushi como un local.",
+      cta: "Reserva tu lugar por US$5",
+      ctaNote: "Se descuenta del precio al inscribirte. Reembolso completo si no lanzamos.",
+      ctaSoon: "Las reservas abren pronto",
+      forTitle: "¿Es para ti?",
+      forList: [
+        "Es tu primer viaje a Japón y no sabes por dónde empezar",
+        "Quieres conocer más que Tokio y Kioto, como Fukuoka y Kyushu",
+        "Quieres saber cómo comportarte en un restaurante de sushi o en unas aguas termales",
+        "Quieres hacer preguntas fácilmente, en tu propio idioma"
+      ],
+      getTitle: "Qué recibes",
+      plan1Name: "Plan de viaje", plan1Unit: "pago único",
+      plan1Desc: "Cuéntanos tus fechas, intereses y presupuesto. Recibirás un plan día por día con lugares para comer, tiempos de traslado y notas breves sobre las costumbres locales. Hiro revisa cada plan antes de enviarlo.",
+      plan2Name: "Chat de viaje", plan2Unit: "por semana",
+      plan2Desc: "Pregúntale a la IA lo que quieras durante tu viaje, a cualquier hora. \u201C¿Qué está abierto cerca de mí esta noche?\u201D \u201C¿Qué es este plato del menú?\u201D",
+      noBook: "No hacemos reservas de hoteles, transporte ni restaurantes. Te damos información y un plan de viaje.",
+      aboutTitle: "Sobre Hiro",
+      aboutText: "Viví más de 10 años en el extranjero y hablo español e inglés. Trabajé como chef de sushi y ahora estudio la ceremonia del té. Tengo mi base en Fukuoka. Creé este servicio con IA porque quiero que disfrutes Japón un paso más allá de lo que te muestra una guía.",
+      howTitle: "Cómo funciona",
+      howList: [
+        "Reserva tu lugar con un depósito de US$5.",
+        "Cuando lancemos el servicio, te escribiremos por correo para pagar el resto.",
+        "Envíanos tus fechas e intereses, y recibirás tu plan."
+      ],
+      depTitle: "Sobre el depósito",
+      depText: "Tus US$5 reservan tu lugar y se descuentan del precio cuando te inscribas. Si no lanzamos el servicio, te devolvemos los US$5 completos.",
+      faqTitle: "Preguntas frecuentes",
+      faq: [
+        ["¿Me responde una persona o una IA?", "Responde la IA. Hiro revisa cada plan de viaje antes de enviarlo."],
+        ["¿Pueden hacer reservas por mí?", "No. Solo damos información y planes de viaje."],
+        ["¿Quién escribe los textos que no están en japonés?", "Se traducen con IA."],
+        ["¿Qué chino usan?", "Chino tradicional."],
+        ["¿Cuándo empieza?", "En cuanto estemos listos, escribiremos a todas las personas que reservaron."]
+      ]
+    },
+    zh: {
+      eyebrow: "日本旅遊 AI · English · Español · 中文",
+      h1: "由前壽司師傅 Hiro 把關的專屬日本旅遊 AI",
+      lead: "可用中文、英文或西班牙文提問。從安排行程到像在地人一樣點壽司，我們都能幫你。",
+      cta: "支付 US$5 搶先預約",
+      ctaNote: "正式報名時從費用中扣除。服務沒有開始則全額退還。",
+      ctaSoon: "預約即將開放",
+      forTitle: "適合這樣的你",
+      forList: [
+        "第一次去日本，不知道從哪裡開始",
+        "除了東京和京都，也想去福岡和九州看看",
+        "想知道在壽司店或溫泉該注意的禮儀",
+        "想用自己的語言輕鬆提問"
+      ],
+      getTitle: "服務內容",
+      plan1Name: "旅行計畫", plan1Unit: "單次",
+      plan1Desc: "告訴我們你的日期、興趣和預算，你會收到一份逐日行程，包含推薦餐廳、交通時間和當地禮儀小提醒。每份計畫寄出前，Hiro 都會親自看過。",
+      plan2Name: "旅途聊天", plan2Unit: "每週",
+      plan2Desc: "旅行期間隨時向 AI 提問，例如「附近今晚還有哪些店開著？」「這道菜是什麼？」",
+      noBook: "我們不代訂飯店、交通或餐廳。我們提供的是資訊和旅行計畫。",
+      aboutTitle: "關於 Hiro",
+      aboutText: "我在海外生活了十年以上，會說英文和西班牙文。我以前是壽司師傅，現在正在學習茶道。我以福岡為據點。我和 AI 一起打造了這項服務，希望你能比旅遊書更深入地享受日本。",
+      howTitle: "使用方式",
+      howList: [
+        "支付 US$5 訂金搶先預約。",
+        "服務開始時，我們會寄電子郵件通知你支付其餘費用。",
+        "傳送你的日期和興趣，就能收到旅行計畫。"
+      ],
+      depTitle: "關於訂金",
+      depText: "US$5 是搶先預約的訂金，正式報名時會從費用中扣除。如果服務沒有開始，我們會全額退還 US$5。",
+      faqTitle: "常見問題",
+      faq: [
+        ["回答我的是人還是 AI？", "由 AI 回答。每份旅行計畫寄出前，Hiro 都會確認內容。"],
+        ["可以幫我訂位嗎？", "不行。我們只提供資訊和旅行計畫。"],
+        ["非日文的內容是誰寫的？", "由 AI 翻譯。"],
+        ["使用哪種中文？", "繁體中文。"],
+        ["什麼時候開始？", "準備好之後，我們會寄電子郵件給所有已預約的人。"]
+      ]
+    }
+  };
+
+  const HTML_LANG = { en: "en", es: "es", zh: "zh-Hant" };
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function setLang(lang) {
+    const t = T[lang] || T.en;
+    document.documentElement.lang = HTML_LANG[lang] || "en";
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t] || ""; });
+    document.querySelectorAll("[data-list]").forEach(el => {
+      el.innerHTML = t[el.dataset.list].map(x => lang && el.tagName === "OL" ? `<li><span>${esc(x)}</span></li>` : `<li>${esc(x)}</li>`).join("");
+    });
+    document.querySelector("[data-faq]").innerHTML = t.faq
+      .map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+    document.querySelectorAll(".js-reserve").forEach(a => {
+      if (RESERVE_URL) { a.href = RESERVE_URL; a.textContent = t.cta; }
+      else { a.href = "#reserve"; a.textContent = t.ctaSoon; }
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+    try { localStorage.setItem("askhiro-lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+
+  (function init() {
+    let saved = null;
+    try { saved = localStorage.getItem("askhiro-lang"); } catch (e) {}
+    const nav = (navigator.language || "en").toLowerCase();
+    const guess = nav.startsWith("es") ? "es" : nav.startsWith("zh") ? "zh" : "en";
+    setLang(T[saved] ? saved : guess);
+  })();
+</script>
+</body>
+</html>
